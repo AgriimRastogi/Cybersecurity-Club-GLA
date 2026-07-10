@@ -1,4 +1,8 @@
-import { Shield } from 'lucide-react';
+import { useMemo } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import logoSvg from '../assets/logo.svg';
+import logoTextSvg from '../assets/logo-text.svg';
 
 type SocialIconProps = {
   className?: string;
@@ -29,40 +33,77 @@ function LinkedinIcon({ className }: SocialIconProps) {
 }
 
 export default function Footer() {
+  const location = useLocation();
+
+  const navLinks = useMemo(() => [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Achievements', path: '/achievements' },
+    { name: 'Team', path: '/team' },
+  ], []);
+
   return (
-    <footer id="contact" className="py-12 border-t border-white/5 bg-[#030303] relative z-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+    <footer className="pt-24 pb-12 border-t border-white/10 bg-background relative z-10 overflow-hidden mt-auto">
+      {/* Background Glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-primary/5 blur-[100px] rounded-[100%] pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           
-          <div className="flex items-center gap-2">
-            <Shield className="w-6 h-6 text-primary" />
-            <span className="text-lg font-bold tracking-wider text-text-main">
-              CYBER<span className="text-primary">CLUB</span>
-            </span>
-          </div>
-          
-          <div className="flex items-center gap-6 text-sm text-text-muted">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
+          <div className="md:col-span-2">
+            <div className="flex flex-col items-start gap-2 mb-6">
+              <div className="flex flex-col items-center">
+                <img src={logoSvg} alt="Logo" className="w-12 h-auto mb-2" />
+                <img src={logoTextSvg} alt="Cyber Society" className="w-56 h-auto" />
+              </div>
+            </div>
+            <p className="text-text-muted max-w-sm font-light leading-relaxed mb-8">
+              Defending networks, discovering vulnerabilities, and shaping the future of cybersecurity at GLA University.
+            </p>
+            <div className="flex gap-4">
+              <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-text-muted hover:text-white hover:bg-primary/20 hover:border-primary/50 transition-all group">
+                <GithubIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              </a>
+              <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-text-muted hover:text-white hover:bg-[#1DA1F2]/20 hover:border-[#1DA1F2]/50 transition-all group">
+                <TwitterIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              </a>
+              <a href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-text-muted hover:text-white hover:bg-[#0077b5]/20 hover:border-[#0077b5]/50 transition-all group">
+                <LinkedinIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              </a>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <a href="#" aria-label="GitHub" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-text-muted hover:text-white hover:border-white/20 transition-all">
-              <GithubIcon className="w-5 h-5" />
-            </a>
-            <a href="#" aria-label="Twitter" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-text-muted hover:text-[#1DA1F2] hover:border-[#1DA1F2]/30 transition-all">
-              <TwitterIcon className="w-5 h-5" />
-            </a>
-            <a href="#" aria-label="LinkedIn" className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-text-muted hover:text-[#0077b5] hover:border-[#0077b5]/30 transition-all">
-              <LinkedinIcon className="w-5 h-5" />
-            </a>
+          <div>
+            <h4 className="text-white font-bold mb-6 tracking-wider">NAVIGATION</h4>
+            <ul className="space-y-4">
+              {navLinks.filter(link => link.path !== location.pathname).map(link => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-text-muted hover:text-primary transition-colors flex items-center gap-1 group">
+                    {link.name} <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          
+
+          <div>
+            <h4 className="text-white font-bold mb-6 tracking-wider">CONTACT</h4>
+            <ul className="space-y-4">
+              <li><a href="mailto:hello@cybersociety.gla.ac.in" className="text-text-muted hover:text-white transition-colors">hello@cybersociety.gla.ac.in</a></li>
+              <li className="text-text-muted">GLA University<br/>Cyber Society, Greater Noida</li>
+            </ul>
+          </div>
+
         </div>
         
-        <div className="mt-8 text-center text-sm text-text-muted/50 font-light">
-          &copy; {new Date().getFullYear()} University Cyber Club. All rights reserved.
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-sm text-text-muted font-light">
+            &copy; {new Date().getFullYear()} GLA University, Cyber Society. All rights reserved.
+          </div>
+          <div className="flex gap-6 text-sm text-text-muted font-light">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          </div>
         </div>
       </div>
     </footer>
