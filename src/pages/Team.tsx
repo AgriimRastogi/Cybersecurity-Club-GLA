@@ -1,6 +1,8 @@
-import { motion } from 'framer-motion';
-import { Network, ShieldCheck, Terminal, Users, Code, BookOpen } from 'lucide-react';
+import { Network, Terminal, Users, Code, BookOpen } from 'lucide-react';
+import { useState } from 'react';
 import ToBeConfirmed from '../components/ToBeConfirmed';
+import TeamMemberModal, { type TeamMember } from '../components/TeamMemberModal';
+import TiltCard from '../components/TiltCard';
 
 export default function Team() {
   const boards = [
@@ -10,6 +12,17 @@ export default function Team() {
     { name: 'PR & Media', icon: <Users className="w-5 h-5" /> },
     { name: 'Web Developers', icon: <Code className="w-5 h-5" /> },
   ];
+
+  const [selectedBoard, setSelectedBoard] = useState<string | null>(null);
+
+  // Future data implementation hook
+  const boardMembers: Record<string, TeamMember[]> = {
+    'Executive Board': [],
+    'Technical Board': [],
+    'Research Board': [],
+    'PR & Media': [],
+    'Web Developers': [],
+  };
 
   return (
     <section className="py-20 relative min-h-screen">
@@ -23,33 +36,14 @@ export default function Team() {
             Powered By <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">HackTape.</span>
           </h3>
         </div>
-
-        {/* Faculty Advisor Highlight - Unique Layout */}
-        <motion.div 
-          whileHover={{ y: -5 }}
-          className="relative max-w-4xl mx-auto mb-20 p-px rounded-[2rem] bg-gradient-to-b from-primary/30 to-transparent"
-        >
-          <div className="glass-panel p-8 md:p-12 rounded-[2rem] flex flex-col md:flex-row items-center gap-8 relative overflow-hidden min-h-[300px]">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
-            
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-background bg-surface-elevated flex items-center justify-center shadow-xl shrink-0 z-10">
-              <ShieldCheck className="w-16 h-16 text-primary" />
-            </div>
-            
-            <div className="text-center md:text-left z-10 flex-1 w-full">
-              <div className="text-primary font-mono text-sm tracking-widest uppercase mb-6">Faculty Advisor</div>
-              <ToBeConfirmed label="ADVISOR TO BE CONFIRMED" className="!p-8" />
-            </div>
-          </div>
-        </motion.div>
-
+        
         {/* Boards - Grid with varied spans */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-6 max-w-5xl mx-auto">
           {boards.map((board, idx) => (
-            <motion.div
+            <TiltCard
               key={board.name}
-              whileHover={{ scale: 1.02 }}
-              className={`glass-card p-6 rounded-2xl flex flex-col justify-between group min-h-[250px] ${
+              onClick={() => setSelectedBoard(board.name)}
+              className={`min-h-[250px] ${
                 idx < 2 ? 'md:col-span-3' : 'md:col-span-2'
               }`}
             >
@@ -62,11 +56,18 @@ export default function Team() {
               <div className="flex-1 mt-4">
                 <ToBeConfirmed label="TBC" className="h-full !p-4" />
               </div>
-            </motion.div>
+            </TiltCard>
           ))}
         </div>
 
       </div>
+
+      <TeamMemberModal 
+        isOpen={selectedBoard !== null}
+        onClose={() => setSelectedBoard(null)}
+        boardName={selectedBoard}
+        members={selectedBoard ? (boardMembers[selectedBoard] || []) : []}
+      />
     </section>
   );
 }

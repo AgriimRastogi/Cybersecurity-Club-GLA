@@ -10,7 +10,10 @@ export default function MouseSpotlight() {
       // Use requestAnimationFrame for smooth performance
       animationFrameId = requestAnimationFrame(() => {
         if (spotlightRef.current) {
-          spotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(255, 31, 31, 0.05), transparent 40%)`;
+          spotlightRef.current.style.background = `
+            radial-gradient(300px circle at ${e.clientX}px ${e.clientY}px, rgba(255, 31, 31, 0.09), transparent 100%),
+            radial-gradient(800px circle at ${e.clientX}px ${e.clientY}px, rgba(255, 31, 31, 0.05), transparent 100%)
+          `;
         }
       });
     };
@@ -26,9 +29,12 @@ export default function MouseSpotlight() {
   return (
     <div
       ref={spotlightRef}
-      className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300 transform-gpu"
+      className="pointer-events-none fixed inset-0 z-40 transition-opacity duration-300 transform-gpu mix-blend-screen"
       style={{
-        background: `radial-gradient(600px circle at 50% 50%, rgba(255, 31, 31, 0.0), transparent 40%)`,
+        background: `
+          radial-gradient(10px circle at 50% 50%, rgba(255, 31, 31, 0), transparent 50%),
+          radial-gradient(10px circle at 50% 50%, rgba(255, 31, 31, 0), transparent 100%)
+        `,
       }}
     />
   );

@@ -49,6 +49,21 @@ body {
   box-shadow: 0 15px 35px -10px rgba(255, 31, 31, 0.2);
 }
 
+.glass-card-no-transform {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+.glass-card-no-transform:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-color: rgba(255, 31, 31, 0.4);
+  box-shadow: 0 15px 35px -10px rgba(255, 31, 31, 0.2);
+}
+
 .ambient-glow {
   position: absolute;
   background: radial-gradient(circle, rgba(255, 31, 31, 0.15) 0%, rgba(3, 3, 3, 0) 70%);
