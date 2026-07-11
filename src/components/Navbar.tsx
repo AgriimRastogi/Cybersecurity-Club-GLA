@@ -35,13 +35,33 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div
-          className={`flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-500 ${
+          className={`relative flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-500 ${
             scrolled ? 'glass-panel shadow-lg border border-white/10' : 'bg-transparent border border-transparent'
           }`}
         >
-          <div className="hidden md:flex flex-col items-center justify-center mt-1">
-            <img src={logoSvg} alt="Logo" className="w-10 h-auto mb-1" />
-            <img src={logoTextSvg} alt="Cyber Society" className="w-40 h-auto" />
+          {/* Logo Container */}
+          <div className="flex items-center">
+            {/* Desktop Logo */}
+            <div className="hidden md:flex flex-col items-center justify-center mt-1">
+              <img src={logoSvg} alt="Logo" className="w-10 h-auto mb-1" />
+              <img src={logoTextSvg} alt="Cyber Society" className="w-40 h-auto" />
+            </div>
+
+            {/* Mobile Logo - Scrolled (Mini & Left aligned) */}
+            <div className={`md:hidden flex items-center gap-3 transition-all duration-300 ${
+              scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}>
+              <img src={logoSvg} alt="Logo" className="w-6 h-auto" />
+              <img src={logoTextSvg} alt="Cyber Society" className="h-3.5 w-auto" />
+            </div>
+
+            {/* Mobile Logo - Not Scrolled (Big & Centered outside navbar flow) */}
+            <div className={`md:hidden absolute left-1/2 -translate-x-1/2 flex-col items-center justify-center pointer-events-none transition-all duration-300 ${
+              !scrolled ? 'opacity-100 top-6 scale-100 flex' : 'opacity-0 top-0 scale-75 hidden'
+            }`}>
+              <img src={logoSvg} alt="Logo" className="w-12 h-auto mb-2" />
+              <img src={logoTextSvg} alt="Cyber Society" className="w-48 h-auto" />
+            </div>
           </div>
 
           {/* Desktop Nav */}
