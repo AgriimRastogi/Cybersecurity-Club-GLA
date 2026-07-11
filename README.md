@@ -1,32 +1,67 @@
-# React + TypeScript + Vite
+# 404 Society — Official Cybersecurity Club Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **404 Society** is the premier cybersecurity and ethical hacking club at GLA University. This portal acts as the digital operations center ("Ops-Console") for society members, aspiring hackers, and security researchers.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🖥️ Core Platforms & Features
 
-## React Compiler
+### 1. Ops-Console (`/`)
+- A premium, dark-mode terminal terminal interface reflecting real-time security dashboard aesthetics.
+- Embedded system status counters, quick telemetry diagnostic controls, and structural guidelines.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 2. Attack Surface Map (`/roadmap`)
+- **Organic Constellation Orbits**: All 34 learning nodes are organized in curved star-system orbits surrounding their respective security domains to prevent overlap and ensure optimal readability.
+- **Interactive Filtration**: Focus on specific disciplines (`RECON`, `WEB EXPLOITATION`, `BINARY / RE`, `FORENSICS`, `BLUE TEAM / DEFENSE`) by clicking the background titles or using the search console.
+- **Node Side Panel**: Selecting any concept opens a detailed info panel with complete descriptions, integrated Wikipedia links, and curated third-party resources (articles, courses, wargames, tools).
+- **Precision Controls**: Smooth, lag-free zoom panning powered by custom wheel adjustments and boundaries (0.65x to 1.5x) with zero rebound elastic drift.
 
-## Expanding the Oxlint configuration
+### 3. Cyber Lab (`/playground`)
+Interactive sandboxes designed to demonstrate and test vulnerability mechanics:
+- **SQL Injection Sandbox**: Query a simulated SQL database to extract table configurations or bypass authentication.
+- **Cross-Site Scripting (XSS) Sandbox**: Inject payloads into comment fields and witness real-time browser session cookie compromise.
+- **JWT Forge Console**: Inspect token headers/payloads, modify user privileges, and sign custom JWTs.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### 4. Announcements & Timelines (`/announcements`)
+- Centralized scheduler detailing upcoming events, CTF competitions, workshops, and student recruitment timelines.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### 5. The Collective (`/team`)
+- Interactive directory displaying club boards, core operational structures, and divisions.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 🛠️ Technology Stack
+- **Framework**: React 19 + TypeScript + Vite
+- **Styling**: Tailwind CSS + Custom Dark Ops CSS Variables
+- **Animations**: Framer Motion
+- **Interactions**: React Zoom Pan Pinch + Lucide Icons
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18+)
+- npm (v10+)
+
+### Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/AgriimRastogi/Cybersecurity-Club-GLA.git
+   cd Cybersecurity-Club-GLA
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run local development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Build production distribution:
+   ```bash
+   npm run build
+   ```
