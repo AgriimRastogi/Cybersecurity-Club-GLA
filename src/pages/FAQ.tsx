@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import ToBeConfirmed from '../components/ToBeConfirmed';
 
 export default function FAQ() {
@@ -14,9 +14,9 @@ export default function FAQ() {
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6 shadow-xl">
-            <HelpCircle className="w-8 h-8 text-primary" />
-          </div>
+          <h2 className="text-sm font-mono font-bold text-primary uppercase tracking-[0.3em] mb-4">
+            Frequently Asked Questions
+          </h2>
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             Clarifying <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Protocols.</span>
           </h2>
