@@ -1,71 +1,125 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import ToBeConfirmed from '../components/ToBeConfirmed';
+import { ChevronDown, HelpCircle } from 'lucide-react';
+
+const faqs = [
+  {
+    q: 'Do I need programming or security experience to join?',
+    a: 'Absolutely not. 404 Society is designed as an entry point for university students. We teach everything from scratch, starting with fundamental Linux administration, simple scripting, and network topologies before diving into vulnerability exploitation.',
+  },
+  {
+    q: 'Are the activities in this club legal?',
+    a: 'Yes, completely. We strictly practice "Ethical Hacking". All challenges, sandbox labs, and mock attacks are hosted in our controlled environments. Every member is required to sign a strict Code of Conduct detailing responsible disclosure principles.',
+  },
+  {
+    q: 'What is a CTF (Capture The Flag)?',
+    a: 'Capture The Flag is an educational hacking competition. You are presented with a series of challenges (Web Exploitation, Reverse Engineering, Cryptography, etc.). Finding vulnerabilities reveals a secret key string, e.g., FLAG{hacker_mode_engaged}, which you submit for points.',
+  },
+  {
+    q: 'How can I participate in the club projects?',
+    a: 'Once selected through our recruitment cycle, you will get access to our Slack channel and internal lab platforms. You can volunteer for team projects, write blogs, or represent the university in national CTF contests.',
+  },
+  {
+    q: 'Is there a membership fee?',
+    a: 'No. 404 Society is a free student initiative fully supported by GLA University. All training materials, lab access, and event participation are provided at no cost to enrolled students.',
+  },
+];
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const faqs = [1, 2, 3, 4];
-
   return (
-    <section className="py-20 relative bg-background min-h-screen border-t border-white/5">
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center mb-16">
-          <h2 className="text-sm font-mono font-bold text-primary uppercase tracking-[0.3em] mb-4">
-            Frequently Asked Questions
-          </h2>
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Clarifying <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Protocols.</span>
+    <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '100vh' }}>
+      <section
+        className="py-20 max-w-4xl mx-auto px-6"
+        aria-labelledby="faq-heading"
+      >
+        <div className="text-center mb-16">
+          <span className="section-eyebrow block mb-4">Frequently Asked Questions</span>
+          <h2
+            id="faq-heading"
+            className="text-[32px] font-semibold"
+            style={{ color: 'var(--text-primary)', letterSpacing: '-1px' }}
+          >
+            Clarifying Protocols.
           </h2>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className={`glass-card rounded-2xl overflow-hidden transition-all duration-300 ${openIndex === idx ? 'border-primary/40 bg-surface-elevated shadow-[0_0_30px_rgba(255,31,31,0.1)]' : 'border-white/5'}`}
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full flex items-center justify-between p-6 md:p-8 text-left outline-none group"
+        <div className="space-y-3" role="list">
+          {faqs.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={idx}
+                role="listitem"
+                className="rounded-[8px] overflow-hidden transition-all duration-200"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  border: `1px solid ${isOpen ? 'var(--accent-signal)' : 'var(--border-hairline)'}`,
+                }}
               >
-                <span className={`text-lg md:text-xl font-medium tracking-wider transition-colors ${openIndex === idx ? 'text-primary' : 'text-white group-hover:text-primary/70'}`}>
-                  QUESTION TO BE CONFIRMED
-                </span>
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${openIndex === idx ? 'bg-primary/20 text-primary' : 'bg-white/5 text-text-muted group-hover:bg-white/10'}`}>
-                  <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-300 ${
-                      openIndex === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </span>
-              </button>
-              
-              <AnimatePresence>
-                {openIndex === idx && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                <button
+                  id={`faq-trigger-${idx}`}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="w-full flex items-center justify-between p-6 text-left outline-none"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
+                >
+                  <span
+                    className="text-base font-semibold flex items-center gap-3 transition-colors duration-150"
+                    style={{ color: isOpen ? 'var(--accent-signal)' : 'var(--text-primary)' }}
                   >
-                    <div className="px-6 md:px-8 pb-8 text-text-muted font-light leading-relaxed text-lg">
-                      <ToBeConfirmed label="ANSWER PENDING" className="!p-4" />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                    <HelpCircle
+                      className="w-5 h-5 shrink-0"
+                      aria-hidden="true"
+                      style={{ color: isOpen ? 'var(--accent-signal)' : 'var(--text-muted)' }}
+                    />
+                    {faq.q}
+                  </span>
+                  <span
+                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ml-4 transition-all duration-150"
+                    style={{
+                      backgroundColor: isOpen ? 'var(--accent-signal-dim)' : 'var(--bg-surface-raised)',
+                      color: isOpen ? 'var(--accent-signal)' : 'var(--text-muted)',
+                    }}
+                  >
+                    <ChevronDown
+                      className="w-4 h-4 transition-transform duration-300"
+                      style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-panel-${idx}`}
+                      role="region"
+                      aria-labelledby={`faq-trigger-${idx}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeOut' }}
+                    >
+                      <div
+                        className="px-6 pb-6 text-sm leading-relaxed"
+                        style={{
+                          borderTop: '1px solid var(--border-hairline)',
+                          paddingTop: '1rem',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

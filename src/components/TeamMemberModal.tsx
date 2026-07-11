@@ -27,90 +27,190 @@ export default function TeamMemberModal({ isOpen, onClose, boardName, members }:
   return (
     <AnimatePresence>
       {isOpen && boardName && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-6 overflow-hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${boardName} roster`}
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-background/80 backdrop-blur-md cursor-pointer"
+            className="absolute inset-0 cursor-pointer"
+            style={{ backgroundColor: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(4px)' }}
           />
-          
-          {/* Modal Container */}
+
+          {/* Modal */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl max-h-[85vh] glass-panel rounded-2xl border border-white/10 shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
+            transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+            className="relative w-full max-w-5xl max-h-[85vh] rounded-[12px] flex flex-col overflow-hidden"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              border: '1px solid var(--border-hairline)',
+              boxShadow: '0 24px 48px rgba(0,0,0,0.5), 0 8px 16px rgba(0,0,0,0.3)',
+            }}
+            onClick={e => e.stopPropagation()}
           >
-            {/* Header - Sticky */}
-            <div className="shrink-0 flex items-center justify-between p-6 border-b border-white/10 bg-surface/50 backdrop-blur-xl rounded-t-2xl z-10">
+            {/* Header */}
+            <div
+              className="shrink-0 flex items-center justify-between p-6 z-10"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderBottom: '1px solid var(--border-hairline)',
+              }}
+            >
               <div>
-                <h3 className="text-sm font-mono text-primary tracking-[0.2em] uppercase mb-1">Roster</h3>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white">{boardName}</h2>
+                <span className="section-eyebrow block mb-1">ROSTER</span>
+                <h2
+                  className="text-2xl font-semibold tracking-tight"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {boardName}
+                </h2>
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-text-muted hover:text-white transition-colors border border-white/5"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors outline-none"
+                style={{
+                  backgroundColor: 'var(--bg-surface-raised)',
+                  border: '1px solid var(--border-hairline)',
+                  color: 'var(--text-secondary)',
+                }}
+                aria-label="Close roster modal"
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Scrollable Content */}
-            <div className="p-6 overflow-y-auto custom-scrollbar flex-1">
+            {/* Body */}
+            <div
+              className="p-6 overflow-y-auto flex-1"
+              style={{ backgroundColor: 'var(--bg-canvas)' }}
+            >
               {members.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-20 text-text-muted">
-                  <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 border border-white/5">
-                    <Users className="w-6 h-6 opacity-50" />
+                <div className="flex flex-col items-center justify-center py-20">
+                  <div
+                    className="w-12 h-12 rounded-full flex items-center justify-center mb-4"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      border: '1px solid var(--border-hairline)',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    <Users className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <p className="font-mono text-sm uppercase tracking-widest text-center">
-                    No records found in database.<br/>
-                    <span className="text-xs text-text-muted/50 mt-2 block">PENDING SYNC</span>
+                  <p className="font-mono text-sm uppercase tracking-widest text-center" style={{ color: 'var(--text-secondary)' }}>
+                    No records found in database.
+                    <br />
+                    <span className="text-xs block mt-2" style={{ color: 'var(--text-muted)' }}>PENDING_SYNC</span>
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {members.map(member => (
-                    <div key={member.id} className="glass-card-no-transform p-6 rounded-xl flex flex-col">
-                      <div className="w-20 h-20 rounded-full bg-white/10 border border-white/10 mb-4 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div
+                      key={member.id}
+                      className="p-5 rounded-[8px] flex flex-col"
+                      style={{
+                        backgroundColor: 'var(--bg-surface)',
+                        border: '1px solid var(--border-hairline)',
+                      }}
+                    >
+                      {/* Avatar */}
+                      <div
+                        className="w-14 h-14 rounded-full mb-4 overflow-hidden shrink-0 flex items-center justify-center"
+                        style={{
+                          backgroundColor: 'var(--bg-surface-raised)',
+                          border: '1px solid var(--border-hairline)',
+                        }}
+                      >
                         {member.imageUrl ? (
                           <img src={member.imageUrl} alt={member.name} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="text-text-muted font-bold text-xl uppercase">
+                          <span
+                            className="font-semibold text-lg uppercase"
+                            style={{ color: 'var(--accent-signal)' }}
+                          >
                             {member.name.charAt(0)}
                           </span>
                         )}
                       </div>
-                      <h4 className="text-xl font-bold text-white mb-1">{member.name}</h4>
-                      <p className="text-primary text-sm font-mono uppercase tracking-wider mb-4">{member.role}</p>
-                      
+
+                      <h4 className="text-base font-semibold mb-1" style={{ color: 'var(--text-primary)' }}>
+                        {member.name}
+                      </h4>
+                      <p className="font-mono text-[10px] uppercase tracking-wider mb-3" style={{ color: 'var(--accent-signal)' }}>
+                        {member.role}
+                      </p>
+
                       {member.bio && (
-                        <p className="text-text-muted text-sm leading-relaxed mb-6 flex-1">
+                        <p className="text-sm leading-relaxed flex-1 mb-4" style={{ color: 'var(--text-secondary)' }}>
                           {member.bio}
                         </p>
                       )}
 
-                      <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
+                      {/* Links */}
+                      <div
+                        className="flex items-center gap-3 mt-auto pt-3"
+                        style={{ borderTop: '1px solid var(--border-hairline)' }}
+                      >
                         {member.links?.github && (
-                          <a href={member.links.github} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-white transition-colors">
+                          <a
+                            href={member.links.github}
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label={`${member.name} on GitHub`}
+                            className="transition-colors duration-150"
+                            style={{ color: 'var(--text-muted)' }}
+                            onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+                            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
+                          >
                             <Github className="w-4 h-4" />
                           </a>
                         )}
                         {member.links?.linkedin && (
-                          <a href={member.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-[#0077b5] transition-colors">
+                          <a
+                            href={member.links.linkedin}
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label={`${member.name} on LinkedIn`}
+                            className="transition-colors duration-150"
+                            style={{ color: 'var(--text-muted)' }}
+                            onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent-signal)')}
+                            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
+                          >
                             <Linkedin className="w-4 h-4" />
                           </a>
                         )}
                         {member.links?.twitter && (
-                          <a href={member.links.twitter} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-[#1DA1F2] transition-colors">
+                          <a
+                            href={member.links.twitter}
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label={`${member.name} on Twitter`}
+                            className="transition-colors duration-150"
+                            style={{ color: 'var(--text-muted)' }}
+                            onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+                            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
+                          >
                             <Twitter className="w-4 h-4" />
                           </a>
                         )}
                         {member.links?.website && (
-                          <a href={member.links.website} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-primary transition-colors">
+                          <a
+                            href={member.links.website}
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label={`${member.name}'s website`}
+                            className="transition-colors duration-150"
+                            style={{ color: 'var(--text-muted)' }}
+                            onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+                            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
+                          >
                             <ExternalLink className="w-4 h-4" />
                           </a>
                         )}

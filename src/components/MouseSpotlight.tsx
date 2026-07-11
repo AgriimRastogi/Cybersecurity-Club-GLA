@@ -1,40 +1,36 @@
 import { useEffect, useRef } from 'react';
 
 export default function MouseSpotlight() {
-  const spotlightRef = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let animationFrameId: number;
+    const el = spotRef.current;
+    if (!el) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      // Use requestAnimationFrame for smooth performance
-      animationFrameId = requestAnimationFrame(() => {
-        if (spotlightRef.current) {
-          spotlightRef.current.style.background = `
-            radial-gradient(300px circle at ${e.clientX}px ${e.clientY}px, rgba(255, 31, 31, 0.09), transparent 100%),
-            radial-gradient(800px circle at ${e.clientX}px ${e.clientY}px, rgba(255, 31, 31, 0.05), transparent 100%)
-          `;
-        }
-      });
+    const move = (e: MouseEvent) => {
+      el.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
+    window.addEventListener('mousemove', move);
+    return () => window.removeEventListener('mousemove', move);
   }, []);
 
   return (
     <div
-      ref={spotlightRef}
-      className="pointer-events-none fixed inset-0 z-40 transition-opacity duration-300 transform-gpu mix-blend-screen"
+      ref={spotRef}
+      aria-hidden="true"
       style={{
-        background: `
-          radial-gradient(10px circle at 50% 50%, rgba(255, 31, 31, 0), transparent 50%),
-          radial-gradient(10px circle at 50% 50%, rgba(255, 31, 31, 0), transparent 100%)
-        `,
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '600px',
+        height: '600px',
+        borderRadius: '50%',
+        pointerEvents: 'none',
+        zIndex: 0,
+        background: 'radial-gradient(circle at center, rgba(255,31,31,0.06) 0%, transparent 70%)',
+        willChange: 'transform',
+        transition: 'transform 0.05s linear',
       }}
     />
   );

@@ -1,189 +1,287 @@
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Terminal } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Terminal, Shield, Code2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 const principles = [
   {
     title: 'EXPLORE',
+    icon: <Code2 className="w-5 h-5" aria-hidden="true" />,
     desc: 'Question everything. Discover technologies, uncover vulnerabilities, and build a strong foundation through continuous learning.',
   },
   {
     title: 'EXPLOIT',
-    desc: 'Understand how systems fail, think like an attacker, and master ethical techniques to identify and demonstrate real-world security weaknesses.',
+    icon: <Terminal className="w-5 h-5" aria-hidden="true" />,
+    desc: 'Understand how systems fail, think like an attacker, and master ethical techniques to identify real-world security weaknesses.',
   },
   {
     title: 'EXCEL',
-    desc: 'Transform knowledge into impact through innovation, collaboration, competitions, and leadership within the cybersecurity community.',
-  }
+    icon: <Shield className="w-5 h-5" aria-hidden="true" />,
+    desc: 'Transform knowledge into impact through innovation, collaboration, competitions, and leadership within the security community.',
+  },
 ];
 
 const timeline = [
-  { role: 'Curious Student' },
-  { role: 'Selected Candidate' },
-  { role: 'Member' },
-  { role: 'CTF Player' },
-  { role: 'Project Contributor' },
-  { role: 'Board Member' },
-  { role: 'Mentor' },
+  { role: 'Curious Student',       desc: 'Curiosity piqued. Attending the first club introductory session to learn what cybersecurity is about.' },
+  { role: 'Selected Candidate',    desc: 'Passing the initial screening and challenge rounds to be recruited into a specialized team.' },
+  { role: 'Active Member',         desc: 'Gaining access to private training channels, bootcamps, and collaborating on real-world projects.' },
+  { role: 'CTF Player',            desc: 'Participating in university-wide and national Capture The Flag contests, ranking on leaderboards.' },
+  { role: 'Project Contributor',   desc: 'Developing security tools, auditing systems, or writing educational blogs for the community.' },
+  { role: 'Board Member',          desc: 'Taking responsibility for guiding teams, planning events, hosting bootcamps, and managing logistics.' },
+  { role: 'Mentor',                desc: 'Passing down expertise to new recruits, guiding research, and fostering the next cohort of hackers.' },
 ];
 
 export default function Home() {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start center", "end center"]
-  });
-  
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start center', 'end center'] });
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <div className="bg-background">
-      {/* Hero Section */}
-      <section className="relative min-h-[calc(100vh-6rem)] flex flex-col items-center justify-center pt-10 pb-20 overflow-hidden">
-        {/* Intense Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+    <div style={{ backgroundColor: 'var(--bg-canvas)' }}>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full z-10 flex flex-col items-center justify-center text-center mt-12">
+      {/* ── Hero ── */}
+      <section
+        className="relative min-h-[88vh] flex flex-col items-center justify-center pt-8 pb-24 overflow-hidden mesh-gradient-backdrop"
+        aria-labelledby="hero-headline"
+      >
+        {/* Background grid */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+          style={{
+            backgroundImage: 'radial-gradient(circle, #1a1a1f 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+        <div className="max-w-[900px] mx-auto px-6 w-full z-10 flex flex-col items-center text-center">
+
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-6xl sm:text-7xl lg:text-9xl font-black tracking-tighter leading-[0.9] uppercase mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/30"
+            transition={{ duration: 0.4 }}
+            className="mb-8 px-3 py-1.5 inline-flex items-center gap-2 rounded-full"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              border: '1px solid var(--border-hairline)',
+            }}
           >
-            Protect <br className="hidden md:block" />
-            <span className="text-primary bg-none bg-clip-border relative inline-block">
-              The Club.
-              <motion.span
-                className="absolute bottom-2 left-0 w-full h-[8px] bg-primary/40 -z-10"
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 1, delay: 0.8, ease: "circOut" }}
-              />
+            <span
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
+              style={{ backgroundColor: 'var(--accent-signal)' }}
+              aria-hidden="true"
+            />
+            <span
+              className="font-mono text-[11px] tracking-[0.15em] uppercase"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              GLA University — First Cybersecurity Initiative
             </span>
-          </motion.h1>
+          </motion.div>
+
+          {/* Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            id="hero-headline"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-6xl sm:text-6xl lg:text-1xl font-black tracking-tighter leading-[0.9] uppercase mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/30"
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-[52px] lg:text-[72px] font-semibold leading-[1.05] mb-6"
+            style={{
+              color: 'var(--text-primary)',
+              letterSpacing: '-2.4px',
+            }}
           >
-            Protect
-            <span className="text-primary bg-none bg-clip-border relative inline-block">
-              &nbsp;The World.
-              <motion.span
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 1, delay: 0.8, ease: "circOut" }}
-              />
-            </span>
+            Secure code.<br />
+            Defend networks.<br />
+            <span style={{ color: 'var(--accent-signal)' }}>Protect the world.</span>
           </motion.h1>
 
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-lg sm:text-2xl text-text-muted max-w-2xl font-light leading-relaxed mb-12"
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="text-lg leading-[28px] max-w-xl mb-10"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            The premier collective of student hackers, researchers, and engineers. Defending networks and discovering vulnerabilities.
+            404 Society is the premier student cybersecurity collective of GLA University.
+            We foster ethical hackers, vulnerability researchers, and systems defenders.
           </motion.p>
 
+          {/* Two-path CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center gap-6"
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="flex flex-col sm:flex-row items-center gap-4"
           >
-            <Link to="/join" className="btn-primary px-10 py-5 rounded-none text-lg font-bold tracking-wider uppercase flex items-center gap-3 group skew-x-[-10deg]">
-              <span className="skew-x-[10deg] flex items-center gap-2">
-                Register Here
-                <Terminal className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
+            <Link
+              to="/join"
+              className="btn-primary px-8 py-3.5 rounded-full text-sm flex items-center gap-2"
+            >
+              INITIATE_ACCESS
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/roadmap"
+              className="text-sm font-mono flex items-center gap-1.5 transition-colors duration-150"
+              style={{ color: 'var(--text-secondary)' }}
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
+            >
+              or explore the attack map
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </motion.div>
         </div>
+
+        {/* Bottom fade */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+          style={{ background: 'linear-gradient(to bottom, transparent, var(--bg-canvas))' }}
+          aria-hidden="true"
+        />
       </section>
 
-      {/* Interactive Motto Section */}
-      <section className="py-24 relative border-t border-white/5 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center mb-16">
-            <h2 className="text-sm font-mono font-bold text-primary uppercase tracking-[0.3em] mb-4">
-              Core Principles
+      {/* ── Core Principles ── */}
+      <section
+        className="py-24"
+        style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-hairline)', borderBottom: '1px solid var(--border-hairline)' }}
+        aria-labelledby="principles-heading"
+      >
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="flex flex-col items-center text-center mb-14">
+            <span className="section-eyebrow mb-3">Core Principles</span>
+            <h2
+              id="principles-heading"
+              className="text-[32px] font-semibold leading-[40px]"
+              style={{ color: 'var(--text-primary)', letterSpacing: '-1.28px' }}
+            >
+              The Cyber Society Ethos.
             </h2>
-            <h3 className="text-4xl md:text-5xl font-bold">
-              The Cyber Society <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Ethos.</span>
-            </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {principles.map((principle, idx) => (
-              <PrincipleCard key={idx} principle={principle} idx={idx} />
+          <div className="grid grid-cols-3 gap-5">
+            {principles.map((p, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08, duration: 0.5 }}
+                className="glass-card-no-transform p-8 rounded-[8px] flex flex-col items-center text-center"
+                style={{
+                  backgroundColor: 'var(--bg-canvas)',
+                  border: '1px solid var(--border-hairline)',
+                }}
+              >
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center mb-5"
+                  style={{
+                    backgroundColor: 'var(--accent-signal-dim)',
+                    color: 'var(--accent-signal)',
+                  }}
+                >
+                  {p.icon}
+                </div>
+                <h3
+                  className="font-mono text-sm font-semibold tracking-[0.1em] mb-3"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {p.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {p.desc}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Journey Timeline Section */}
-      <section className="py-32 relative border-t border-white/5 overflow-hidden">
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center mb-24 relative z-10">
-            <h2 className="text-sm font-mono font-bold text-primary uppercase tracking-[0.3em] mb-4">
-              Your Journey
+      {/* ── Journey Timeline ── */}
+      <section
+        className="py-28"
+        style={{ backgroundColor: 'var(--bg-canvas)' }}
+        aria-labelledby="timeline-heading"
+      >
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="flex flex-col items-center text-center mb-20">
+            <span className="section-eyebrow mb-3">Your Journey</span>
+            <h2
+              id="timeline-heading"
+              className="text-[32px] font-semibold leading-[40px]"
+              style={{ color: 'var(--text-primary)', letterSpacing: '-1.28px' }}
+            >
+              The Path to Mastery.
             </h2>
-            <h3 className="text-4xl md:text-5xl font-bold">
-              The Path to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Mastery.</span>
-            </h3>
           </div>
 
           <div className="relative max-w-4xl mx-auto" ref={timelineRef}>
-            {/* Timeline Background Line */}
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 rounded-full"></div>
-            
-            {/* Timeline Animated Glow Line */}
-            <motion.div 
-              className="absolute left-6 md:left-1/2 top-0 w-[2px] bg-primary -translate-x-1/2 shadow-[0_0_15px_rgba(255,31,31,0.6)] rounded-full origin-top"
-              style={{ height: lineHeight }}
+            {/* Background line */}
+            <div
+              className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2"
+              style={{ backgroundColor: 'var(--border-hairline)' }}
+              aria-hidden="true"
+            />
+            {/* Animated fill line */}
+            <motion.div
+              className="absolute left-1/2 top-0 w-px -translate-x-1/2 origin-top"
+              style={{
+                height: lineHeight,
+                backgroundColor: 'var(--accent-signal)',
+              }}
+              aria-hidden="true"
             />
 
-            <div className="relative z-10 flex flex-col gap-12 md:gap-24 pb-12">
+            <div className="relative z-10 flex flex-col gap-12 pb-12">
               {timeline.map((item, idx) => {
                 const isEven = idx % 2 === 0;
                 return (
-                  <motion.div 
+                  <motion.div
                     key={idx}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className={`flex items-center w-full ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} flex-row`}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.45, ease: 'easeOut' }}
+                    className={`flex items-start w-full ${isEven ? 'flex-row' : 'flex-row-reverse'}`}
                   >
-                    {/* Empty Space for Desktop Alternate Layout */}
-                    <div className="hidden md:block w-1/2"></div>
-                    
-                    {/* Node Dot */}
-                    <div className="absolute left-6 md:left-1/2 -translate-x-1/2 flex items-center justify-center mt-1">
-                      <motion.div 
-                        initial={{ scale: 0, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.4, delay: 0.2 }}
-                        className="w-4 h-4 rounded-full bg-background border-2 border-primary z-20 relative shadow-[0_0_15px_rgba(255,31,31,0.5)]"
+                    <div className="w-1/2" aria-hidden="true" />
+
+                    {/* Node dot */}
+                    <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center mt-2.5" aria-hidden="true">
+                      <div
+                        className="w-3.5 h-3.5 rounded-full flex items-center justify-center z-20 relative"
+                        style={{
+                          backgroundColor: 'var(--bg-canvas)',
+                          border: '1.5px solid var(--accent-signal)',
+                        }}
                       >
-                        <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping"></div>
-                      </motion.div>
+                        <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--accent-signal)' }} />
+                      </div>
                     </div>
 
-                    {/* Content */}
-                    <div className={`w-full md:w-1/2 pl-16 md:pl-0 ${isEven ? 'md:pr-16 text-left md:text-right' : 'md:pl-16 text-left'}`}>
-                      <div className="glass-card-no-transform px-8 py-6 rounded-2xl group hover:border-primary/50 hover:shadow-[0_0_25px_rgba(255,31,31,0.1)] transition-all duration-300">
-                        <h4 className="text-xl md:text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                    {/* Card */}
+                    <div className={`w-1/2 ${isEven ? 'pr-12' : 'pl-12'}`}>
+                      <div
+                        className="p-6 rounded-[8px] transition-all duration-300"
+                        style={{
+                          backgroundColor: 'var(--bg-surface)',
+                          border: '1px solid var(--border-hairline)',
+                        }}
+                        onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--border-hairline-strong)')}
+                        onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border-hairline)')}
+                      >
+                        <span className="font-mono text-[10px] tracking-widest mb-1 block" style={{ color: 'var(--text-muted)' }}>
+                          STAGE {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <h4 className="text-lg font-semibold tracking-tight mb-2" style={{ color: 'var(--text-primary)' }}>
                           {item.role}
                         </h4>
+                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                          {item.desc}
+                        </p>
                       </div>
                     </div>
                   </motion.div>
@@ -194,47 +292,5 @@ export default function Home() {
         </div>
       </section>
     </div>
-  );
-}
-
-function PrincipleCard({ principle, idx }: { principle: any; idx: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ layout: { duration: 0.4, ease: "circOut" }, opacity: { delay: idx * 0.2, duration: 0.6 } }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="glass-card-no-transform rounded-2xl p-8 relative overflow-hidden group cursor-pointer flex flex-col justify-center items-center border border-white/5 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,31,31,0.15)] transition-colors duration-500 min-h-[160px]"
-    >
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/0 via-primary/0 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-      
-      <motion.div layout className="relative z-10 w-full text-center">
-        <h3 className="text-3xl lg:text-4xl font-black tracking-widest text-white group-hover:text-primary transition-colors duration-300">
-          {principle.title}
-        </h3>
-      </motion.div>
-
-      <AnimatePresence>
-        {isHovered && (
-          <motion.div
-            layout
-            initial={{ opacity: 0, height: 0, marginTop: 0 }}
-            animate={{ opacity: 1, height: "auto", marginTop: "1rem" }}
-            exit={{ opacity: 0, height: 0, marginTop: 0 }}
-            transition={{ duration: 0.3, ease: "circOut" }}
-            className="z-10 w-full"
-          >
-            <p className="text-text-muted text-sm md:text-base text-center leading-relaxed font-light">
-              {principle.desc}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
   );
 }

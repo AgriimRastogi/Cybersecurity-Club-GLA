@@ -6,106 +6,109 @@ import logoSvg from '../assets/logo.svg';
 import logoTextSvg from '../assets/logo-text.svg';
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled]         = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = useMemo(() => [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Achievements', href: '/achievements' },
-    { name: 'Team', href: '/team' },
-    { name: 'Announcements', href: '/announcements' },
-    { name: 'FAQs', href: '/faq' }
+    { name: 'HOME',         href: '/' },
+    { name: 'ABOUT',        href: '/about' },
+    { name: 'ROADMAP',      href: '/roadmap' },
+    { name: 'PLAYGROUND',   href: '/playground' },
+    { name: 'EVENTS',       href: '/announcements' },
+    { name: 'ACHIEVEMENTS', href: '/achievements' },
+    { name: 'TEAM',         href: '/team' },
+    { name: 'FAQS',         href: '/faq' },
   ], []);
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? 'py-4' : 'py-6'
-      }`}
+      className="fixed top-0 w-full z-50 transition-all duration-300"
+      style={{ borderBottom: scrolled ? '1px solid var(--border-hairline)' : '1px solid transparent' }}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div
-          className={`relative flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-500 ${
-            scrolled ? 'glass-panel shadow-lg border border-white/10' : 'bg-transparent border border-transparent'
-          }`}
-        >
-          {/* Logo Container */}
-          <div className="flex items-center">
-            {/* Desktop Logo */}
-            <div className="hidden md:flex flex-col items-center justify-center mt-1">
-              <img src={logoSvg} alt="Logo" className="w-10 h-auto mb-1" />
-              <img src={logoTextSvg} alt="Cyber Society" className="w-40 h-auto" />
-            </div>
+      <div
+        className="w-full transition-all duration-300"
+        style={{ backgroundColor: scrolled ? 'var(--bg-surface)' : 'transparent' }}
+      >
+        <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
 
-            {/* Mobile Logo - Scrolled (Mini & Left aligned) */}
-            <div className={`md:hidden flex items-center gap-3 transition-all duration-300 ${
-              scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}>
-              <img src={logoSvg} alt="Logo" className="w-6 h-auto" />
-              <img src={logoTextSvg} alt="Cyber Society" className="h-3.5 w-auto" />
-            </div>
-
-            {/* Mobile Logo - Not Scrolled (Big & Centered outside navbar flow) */}
-            <div className={`md:hidden absolute left-1/2 -translate-x-1/2 flex-col items-center justify-center pointer-events-none transition-all duration-300 ${
-              !scrolled ? 'opacity-100 top-6 scale-100 flex' : 'opacity-0 top-0 scale-75 hidden'
-            }`}>
-              <img src={logoSvg} alt="Logo" className="w-12 h-auto mb-2" />
-              <img src={logoTextSvg} alt="Cyber Society" className="w-48 h-auto" />
-            </div>
-          </div>
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-3 outline-none rounded-md"
+            aria-label="404 Society — Home"
+          >
+            <img src={logoSvg}     alt="" className="w-9 h-9 object-contain" aria-hidden="true" />
+            <img src={logoTextSvg} alt="404 Society" className="h-5 w-auto object-contain" />
+          </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-4">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.href;
               return (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors relative group ${isActive ? 'text-primary' : 'text-text-muted hover:text-white'}`}
+                  className="relative px-3 py-1.5 text-[14px] tracking-[0.08em] font-mono outline-none rounded-md transition-colors duration-150"
+                  style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)' }}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   {link.name}
-                  <span className={`absolute -bottom-1 left-0 h-[2px] bg-primary transition-all duration-300 rounded-full ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      className="absolute -bottom-0.5 left-3 right-3 h-[1.5px] rounded-full"
+                      style={{ backgroundColor: 'var(--accent-signal)' }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
                 </Link>
               );
             })}
-            <Link to="/join" className="btn-primary px-6 py-2.5 rounded-xl text-sm font-semibold tracking-wide">
-              Join Society
+          </div>
+
+          {/* Join CTA */}
+          <div className="hidden md:block">
+            <Link
+              to="/join"
+              className="btn-primary px-5 py-2 rounded-[6px] text-[14px] tracking-[0.08em] font-mono"
+            >
+              &gt; JOIN_404
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex items-center ml-auto">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-text-muted hover:text-white transition-colors p-1"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          {/* Mobile Toggle */}
+          <button
+            className="md:hidden p-2 rounded-md outline-none transition-colors"
+            style={{ color: 'var(--text-secondary)' }}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="md:hidden absolute top-full left-0 w-full px-6 pt-2 pb-6"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
+            className="md:hidden absolute top-full left-0 w-full"
+            style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-hairline)' }}
           >
-            <div className="glass-panel border border-white/10 rounded-2xl p-6 flex flex-col gap-4 shadow-2xl">
+            <div className="max-w-[1400px] mx-auto px-6 py-4 flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.href;
                 return (
@@ -113,14 +116,23 @@ export default function Navbar() {
                     key={link.name}
                     to={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`text-lg font-medium transition-colors ${isActive ? 'text-primary' : 'text-text-muted hover:text-white'}`}
+                    className="px-3 py-2.5 text-[14px] tracking-[0.08em] font-mono rounded-md transition-colors outline-none"
+                    style={{
+                      color: isActive ? 'var(--accent-signal)' : 'var(--text-secondary)',
+                      borderLeft: isActive ? '2px solid var(--accent-signal)' : '2px solid transparent',
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
                   >
                     {link.name}
                   </Link>
                 );
               })}
-              <Link to="/join" onClick={() => setMobileMenuOpen(false)} className="btn-primary px-5 py-3 rounded-xl text-sm font-semibold mt-4 w-full text-center">
-                Join Society
+              <Link
+                to="/join"
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-primary mt-3 px-5 py-2.5 rounded-[6px] text-[14px] tracking-[0.08em] font-mono text-center"
+              >
+                &gt; JOIN_404
               </Link>
             </div>
           </motion.div>
