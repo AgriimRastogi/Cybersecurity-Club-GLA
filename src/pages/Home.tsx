@@ -35,9 +35,9 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-6xl sm:text-6xl lg:text-1xl font-black tracking-tighter leading-[0.9] uppercase mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/30"
         >
-          Protect The
+          Protect
           <span className="text-primary bg-none bg-clip-border relative inline-block">
-            &nbsp;World.
+            &nbsp;The World.
             <motion.span
               initial={{ width: 0 }}
               animate={{ width: "100%" }}

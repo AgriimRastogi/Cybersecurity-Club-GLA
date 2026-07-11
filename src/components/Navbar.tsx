@@ -39,7 +39,7 @@ export default function Navbar() {
             scrolled ? 'glass-panel shadow-lg border border-white/10' : 'bg-transparent border border-transparent'
           }`}
         >
-          <div className="flex flex-col items-center justify-center mt-1">
+          <div className="hidden md:flex flex-col items-center justify-center mt-1">
             <img src={logoSvg} alt="Logo" className="w-10 h-auto mb-1" />
             <img src={logoTextSvg} alt="Cyber Society" className="w-40 h-auto" />
           </div>
@@ -65,7 +65,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center ml-auto">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-text-muted hover:text-white transition-colors p-1"
