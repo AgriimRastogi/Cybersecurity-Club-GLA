@@ -55,7 +55,7 @@ const achievements = [
 export default function Achievements() {
   return (
     <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '100vh' }}>
-      <section className="py-20 max-w-[1400px] mx-auto px-6" aria-labelledby="achievements-heading">
+      <section className="py-20 max-w-[1800px] mx-auto px-6" aria-labelledby="achievements-heading">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">

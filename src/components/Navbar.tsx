@@ -36,7 +36,7 @@ export default function Navbar() {
         className="w-full transition-all duration-300"
         style={{ backgroundColor: scrolled ? 'var(--bg-surface)' : 'transparent' }}
       >
-        <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1800px] mx-auto px-6 h-16 flex items-center justify-between">
 
           {/* Logo */}
           <Link
@@ -108,7 +108,7 @@ export default function Navbar() {
             className="md:hidden absolute top-full left-0 w-full"
             style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-hairline)' }}
           >
-            <div className="max-w-[1400px] mx-auto px-6 py-4 flex flex-col gap-1">
+            <div className="max-w-[1800px] mx-auto px-6 py-4 flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.href;
                 return (

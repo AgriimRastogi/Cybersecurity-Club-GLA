@@ -43,7 +43,7 @@ export default function Announcements() {
 
   return (
     <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '100vh' }}>
-      <section className="py-20 max-w-[1400px] mx-auto px-6" aria-labelledby="announcements-heading">
+      <section className="py-20 max-w-[1800px] mx-auto px-6" aria-labelledby="announcements-heading">
 
         {/* Header */}
         <div className="text-center mb-14">

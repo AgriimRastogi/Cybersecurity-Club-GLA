@@ -150,7 +150,7 @@ export default function Home() {
         style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-hairline)', borderBottom: '1px solid var(--border-hairline)' }}
         aria-labelledby="principles-heading"
       >
-        <div className="max-w-[1400px] mx-auto px-6">
+        <div className="max-w-[1800px] mx-auto px-6">
           <div className="flex flex-col items-center text-center mb-14">
             <span className="section-eyebrow mb-3">Core Principles</span>
             <h2
@@ -206,7 +206,7 @@ export default function Home() {
         style={{ backgroundColor: 'var(--bg-canvas)' }}
         aria-labelledby="timeline-heading"
       >
-        <div className="max-w-[1400px] mx-auto px-6">
+        <div className="max-w-[1800px] mx-auto px-6">
           <div className="flex flex-col items-center text-center mb-20">
             <span className="section-eyebrow mb-3">Your Journey</span>
             <h2

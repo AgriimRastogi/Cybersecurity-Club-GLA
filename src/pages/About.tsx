@@ -36,7 +36,7 @@ export default function About() {
     <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '100vh' }}>
 
       {/* ── Intro band ── */}
-      <section className="py-20 max-w-[1400px] mx-auto px-6" aria-labelledby="about-heading">
+      <section className="py-20 max-w-[1800px] mx-auto px-6" aria-labelledby="about-heading">
         <div className="flex flex-col lg:flex-row gap-16 items-start mb-24">
 
           {/* Left copy */}

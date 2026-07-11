@@ -260,7 +260,7 @@ export default function Playground() {
 
   return (
     <div style={{ backgroundColor: 'var(--bg-canvas)', minHeight: '100vh' }}>
-      <div className="max-w-[1400px] mx-auto px-6 py-16">
+      <div className="max-w-[1800px] mx-auto px-6 py-16">
 
         {/* Header */}
         <div className="flex items-end justify-between mb-12 gap-6">

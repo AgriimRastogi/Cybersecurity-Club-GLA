@@ -52,7 +52,7 @@ export default function Footer() {
         borderTop: '1px solid var(--border-hairline)',
       }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1800px] mx-auto px-6 relative z-10">
         <div className="grid grid-cols-4 gap-10 mb-12">
 
           {/* Brand column */}
